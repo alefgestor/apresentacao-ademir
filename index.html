@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Ademir Imóveis — Deck de Vendas 2026</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0F1923;color:#fff;overflow:hidden;height:100vh;width:100vw}
+.slide{display:none;width:100%;height:100vh;padding:50px 70px;flex-direction:column;justify-content:center;position:absolute;top:0;left:0}
+.slide.active{display:flex}
+h2{font-size:2rem;font-weight:700;margin-bottom:24px}
+.accent{color:#F59E0B}
+.green{color:#10B981}
+.red{color:#EF4444}
+.blue{color:#3B82F6}
+.muted{color:#94A3B8}
+.progress{position:fixed;top:0;left:0;height:3px;background:#F59E0B;transition:width .3s}
+.nav{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:12px;align-items:center;z-index:100}
+.nav button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;padding:7px 18px;border-radius:8px;cursor:pointer;font-size:.85rem;transition:all .2s}
+.nav button:hover{background:rgba(245,158,11,.25);border-color:#F59E0B}
+.counter{color:#94A3B8;font-size:.8rem}
+.hint{position:fixed;bottom:24px;right:24px;color:#334155;font-size:.7rem}
+.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:20px}
+.card-gold{border-color:#F59E0B55;background:rgba(245,158,11,.05)}
+.card-green{border-color:#10B98133;background:rgba(16,185,129,.05)}
+.card-red{border-color:#EF444433;background:rgba(239,68,68,.05)}
+.card-blue{border-color:#3B82F633;background:rgba(59,130,246,.05)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{background:rgba(245,158,11,.15);color:#F59E0B;padding:9px 12px;text-align:left;font-weight:600}
+td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+tr:last-child td{border:none}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.bo{background:rgba(245,158,11,.15);color:#F59E0B;border:1px solid #F59E0B33}
+.bg{background:rgba(16,185,129,.15);color:#10B981;border:1px solid #10B98133}
+.bb{background:rgba(59,130,246,.15);color:#3B82F6;border:1px solid #3B82F633}
+.br{background:rgba(239,68,68,.15);color:#EF4444;border:1px solid #EF444433}
+.big{font-size:2.8rem;font-weight:800;color:#F59E0B;line-height:1}
+.bar-wrap{margin:6px 0}
+.bar-meta{display:flex;justify-content:space-between;font-size:.8rem;color:#94A3B8;margin-bottom:3px}
+.bar-track{height:28px;background:rgba(255,255,255,.07);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:10px;font-size:.78rem;font-weight:600}
+.cl{list-style:none}
+.cl li{padding:7px 0;display:flex;align-items:center;gap:9px;border-bottom:1px solid rgba(255,255,255,.05);font-size:.92rem}
+.cl li:last-child{border:none}
+.funnel-item{background:rgba(255,255,255,.05);border-left:4px solid #F59E0B;padding:12px 18px;margin:7px 0;border-radius:0 8px 8px 0;display:flex;justify-content:space-between;align-items:center}
+.stair{display:flex;align-items:center;margin:9px 0;gap:14px}
+.stair-bar{height:38px;background:linear-gradient(90deg,#F59E0B,#F59E0B77);border-radius:6px;display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:.85rem;color:#000;min-width:80px}
+.quote{border-left:4px solid #F59E0B;padding:14px 22px;background:rgba(245,158,11,.05);border-radius:0 8px 8px 0;font-style:italic;font-size:1rem;line-height:1.7;color:#E2E8F0}
+hr{border:none;border-top:1px solid rgba(255,255,255,.08);margin:18px 0}
+.star-number{font-size:6rem;font-weight:900;color:#F59E0B;line-height:1;text-align:center;display:block}
+.obj-tag{font-size:.75rem;color:#F59E0B;text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<!-- SLIDE 1: HOOK DE ABERTURA -->
+<div class="slide active" id="s1" style="background:linear-gradient(135deg,#0F1923,#1A0A00,#0F1923);text-align:center;align-items:center;justify-content:center">
+  <p class="muted" style="font-size:.9rem;margin-bottom:48px;letter-spacing:.08em;text-transform:uppercase">Ademir Imóveis · Maio 2026</p>
+  <div style="margin-bottom:40px">
+    <p style="font-size:1.1rem;color:#94A3B8;margin-bottom:8px">Fevereiro</p>
+    <div style="font-size:5rem;font-weight:900;color:#10B981;line-height:1">R$ 2.260.000</div>
+  </div>
+  <div style="margin-bottom:56px">
+    <p style="font-size:1.1rem;color:#94A3B8;margin-bottom:8px">Março</p>
+    <div style="font-size:5rem;font-weight:900;color:#EF4444;line-height:1">R$ 680.000</div>
+  </div>
+  <div style="font-size:2rem;font-weight:700;color:#F59E0B">O que mudou?</div>
+</div>
+
+<!-- SLIDE 2: DIAGNÓSTICO -->
+<div class="slide" id="s2">
+  <h2>📊 A Ademir em 2026</h2>
+  <div style="margin-bottom:28px">
+    <div class="bar-wrap">
+      <div class="bar-meta"><span>2025: Referência histórica</span><span style="color:#10B981;font-weight:700">R$ 2.100.000/mês</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#10B981,#10B98155)">Melhor ano</div></div>
+    </div>
+    <div class="bar-wrap" style="margin-top:14px">
+      <div class="bar-meta"><span>2026: Hoje</span><span style="color:#EF4444;font-weight:700">R$ 1.237.700/mês</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:59%;background:linear-gradient(90deg,#EF4444,#EF444455)">-41% vs 2025</div></div>
+    </div>
+  </div>
+  <div class="g2" style="gap:16px">
+    <div class="card" style="display:flex;gap:24px;align-items:center">
+      <div style="text-align:center;flex:1"><div class="big" style="color:#EF4444">-41%</div><p class="muted" style="margin-top:6px;font-size:.85rem">vs ano passado</p></div>
+      <div style="text-align:center;flex:1"><div class="big" style="color:#EF4444;font-size:2.2rem">R$862k</div><p class="muted" style="margin-top:6px;font-size:.85rem">perdidos todo mês</p></div>
+    </div>
+    <div class="card card-gold" style="display:flex;align-items:center">
+      <p style="font-size:1rem;line-height:1.8">Isso não é azar. Isso não é o mercado.<br><strong class="accent">É ausência de um sistema que gere demanda todo mês.</strong><br><span class="muted" style="font-size:.85rem">Sem sistema, você depende do mês ter sido bom.</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3: TOGGLE WHAT COULD BE -->
+<div class="slide" id="s3" style="background:linear-gradient(135deg,#0F1923,#0A1A10,#0F1923);text-align:center;align-items:center;justify-content:center">
+  <p class="muted" style="font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:40px">E se fosse diferente?</p>
+  <div style="max-width:700px">
+    <div style="font-size:2.4rem;font-weight:800;line-height:1.3;margin-bottom:32px">
+      E se você soubesse no dia 10<br>
+      se o mês vai ser bom ou ruim?<br>
+      <span class="accent">E pudesse agir antes de ser tarde?</span>
+    </div>
+    <div class="card card-green" style="text-align:left;padding:24px 32px">
+      <p style="font-size:1.1rem;line-height:1.8;color:#E2E8F0">Isso é o que um sistema de marketing faz.<br>
+      Não prevê o futuro. <strong class="green">Constrói o pipeline que torna o futuro previsível.</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: GESTOR DE TRÁFEGO -->
+<div class="slide" id="s4">
+  <h2>✈️ O que você teve até hoje: Gestor de Tráfego</h2>
+  <div class="g2" style="height:72%">
+    <div class="card card-red">
+      <h3 style="margin-bottom:4px;color:#EF4444">Gestor de Tráfego = Piloto</h3>
+      <p class="muted" style="font-size:.82rem;margin-bottom:18px;font-style:italic">Voa bem, mas pode voar pra direção errada.</p>
+      <ul class="cl">
+        <li><span class="green">✅</span> Sobe e desce campanha</li>
+        <li><span class="green">✅</span> Cria anúncio</li>
+        <li><span class="green">✅</span> Ajusta orçamento diário</li>
+        <li><span class="red">❌</span> Não define pra onde ir</li>
+        <li><span class="red">❌</span> Não enxerga o funil completo</li>
+        <li><span class="red">❌</span> Não conecta marketing com vendas</li>
+        <li><span class="red">❌</span> Não explica por que março foi ruim</li>
+      </ul>
+    </div>
+    <div class="card card-gold" style="display:flex;align-items:center">
+      <div>
+        <p class="muted" style="font-size:.85rem;margin-bottom:14px">Todo mês você recebe:</p>
+        <ul class="cl">
+          <li>📊 Relatório cheio de CPM e CTR</li>
+          <li>💬 "A campanha teve bom desempenho"</li>
+          <li>🔄 "Vamos testar um novo criativo"</li>
+        </ul>
+        <hr>
+        <p style="color:#EF4444;font-size:.9rem;margin-top:4px">E você ainda se pergunta:<br>por que março foi tão ruim?</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: ESTRATEGISTA DIGITAL -->
+<div class="slide" id="s5">
+  <h2>🚀 O que você vai ter: Estrategista Digital</h2>
+  <div class="g2" style="height:72%">
+    <div class="card card-green">
+      <h3 style="margin-bottom:4px;color:#10B981">Estrategista Digital = Comandante</h3>
+      <p class="muted" style="font-size:.82rem;margin-bottom:18px;font-style:italic">Garante que o avião chegue, não só que decolou.</p>
+      <ul class="cl">
+        <li><span class="green">✅</span> Define destino: metas por produto e mês</li>
+        <li><span class="green">✅</span> Escolhe a rota: quais campanhas, em qual ordem</li>
+        <li><span class="green">✅</span> Monitora turbulências: o que falhou e por quê</li>
+        <li><span class="green">✅</span> Ajusta o curso com dados reais</li>
+        <li><span class="green">✅</span> Conecta investimento com resultado de vendas</li>
+        <li><span class="green">✅</span> <strong>Mostra o ROI em linguagem humana</strong></li>
+      </ul>
+    </div>
+    <div class="card card-gold" style="display:flex;align-items:center">
+      <div>
+        <p class="muted" style="font-size:.85rem;margin-bottom:14px">Todo mês você recebe:</p>
+        <ul class="cl">
+          <li><span class="green">✅</span> "94 leads. 14 visitas. 3 vendas."</li>
+          <li><span class="green">✅</span> "R$7.450 investidos → R$41.800 comissão"</li>
+          <li><span class="green">✅</span> "CPL a R$52 ✅ escalando. Alto padrão R$190 ❌ pausando."</li>
+          <li><span class="green">✅</span> "Pra bater R$2,2M em junho preciso de 20 leads a mais em SJC."</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6: O QUE MUDA NA PRÁTICA -->
+<div class="slide" id="s6">
+  <h2>📋 O que muda na prática</h2>
+  <table>
+    <thead><tr><th>Gestor de Tráfego</th><th>Estrategista Digital</th></tr></thead>
+    <tbody>
+      <tr><td class="muted">"CPM de R$28, CTR de 1,8%"</td><td><span class="green">✅</span> <strong>"94 leads. 14 visitas. 3 vendas."</strong></td></tr>
+      <tr><td class="muted">"A campanha teve bom desempenho"</td><td><span class="green">✅</span> <strong>"R$7.450 geraram R$41.800 em comissão."</strong></td></tr>
+      <tr><td class="muted">"Vamos testar um novo criativo"</td><td><span class="green">✅</span> <strong>"MCMV R$52 ✅ escala. Alto padrão R$190 ❌ pausa."</strong></td></tr>
+      <tr><td class="muted">Você não sabe o que fazer</td><td><span class="green">✅</span> <strong>"Pra R$2,2M em junho: +20 leads em SJC."</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="quote" style="margin-top:24px">
+    Gestor de tráfego sobe campanhas.<br>
+    <strong>Estrategista constrói o sistema que faz a Ademir vender R$2,2M todo mês, não só no mês que deu sorte.</strong>
+  </div>
+</div>
+
+<!-- SLIDE 7: O TERRITÓRIO -->
+<div class="slide" id="s7">
+  <h2>🗺️ O Território: Você está no meio de 3,3 milhões de pessoas</h2>
+  <p class="muted" style="margin-bottom:20px;font-size:.95rem">Com a estratégia certa, qual parte desse mercado é sua?</p>
+  <table style="margin-bottom:20px">
+    <thead><tr><th></th><th>🏙️ Jacareí</th><th>🚀 São José dos Campos</th></tr></thead>
+    <tbody>
+      <tr><td class="muted">👥 População</td><td>250.000 hab.</td><td><strong class="accent">697.000 hab.</strong></td></tr>
+      <tr><td class="muted">💰 Renda média</td><td>R$ 4.847/mês</td><td><strong class="accent">R$ 7.340/mês <span class="badge bo">+51%</span></strong></td></tr>
+      <tr><td class="muted">📈 PIB</td><td>R$ 14,1 bilhões</td><td><strong>R$ 61,4 bilhões</strong></td></tr>
+      <tr><td class="muted">🏭 Destaque</td><td>Crescimento 13,8%</td><td><strong>Embraer · Boeing · Airbus · J&J · GM</strong></td></tr>
+      <tr><td class="muted">📍 Distância</td><td>—</td><td><strong class="green">25 km / 30 min</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="g2">
+    <div class="card">
+      <p style="font-size:.85rem;color:#94A3B8;margin-bottom:6px">Se 1% de Jacareí busca imóvel agora:</p>
+      <p style="font-size:1.6rem;font-weight:700;color:#F59E0B">2.500 compradores</p>
+      <p class="muted" style="font-size:.8rem">Só em Jacareí. Sem contar SJC nem o Vale.</p>
+    </div>
+    <div class="card card-gold">
+      <p style="font-size:.85rem;color:#94A3B8;margin-bottom:6px">Vale do Paraíba completo:</p>
+      <p style="font-size:1.6rem;font-weight:700;color:#F59E0B">3.300.000 pessoas</p>
+      <p class="muted" style="font-size:.8rem">SJC é a capital informal. Jacareí é satélite estratégico.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 8: POR QUE SJC MUDA O JOGO -->
+<div class="slide" id="s8">
+  <h2>🎯 Por que SJC muda o jogo</h2>
+  <div class="quote" style="margin-bottom:28px;font-size:1.15rem">
+    "Por que eu pago tão caro em SJC se consigo algo melhor em Jacareí, a 25 minutos?"
+    <p class="muted" style="font-size:.8rem;margin-top:8px;font-style:normal">— Executivo da Embraer, engenheiro, profissional liberal de SJC</p>
+  </div>
+  <div class="g2">
+    <div class="card card-red">
+      <p class="muted" style="font-size:.8rem;margin-bottom:10px">O mesmo imóvel em SJC:</p>
+      <div class="big" style="color:#EF4444;font-size:2.2rem">R$ 2.500.000</div>
+      <p class="muted" style="margin-top:6px;font-size:.85rem">O preço que ele pagaria lá</p>
+    </div>
+    <div class="card card-green">
+      <p class="muted" style="font-size:.8rem;margin-bottom:10px">O mesmo imóvel em Jacareí:</p>
+      <div class="big" style="color:#10B981;font-size:2.2rem">R$ 1.500.000</div>
+      <p class="muted" style="margin-top:6px;font-size:.85rem">O que a Ademir cobra, e ele considera <strong class="green">barato</strong></p>
+    </div>
+  </div>
+  <div class="card card-gold" style="margin-top:18px;text-align:center">
+    <strong class="accent">A Ademir tem vantagem competitiva real em SJC. O preço de Jacareí é desconto pra eles.</strong>
+  </div>
+</div>
+
+<!-- SLIDE 9: STAR MOMENT -->
+<div class="slide" id="s9" style="background:linear-gradient(135deg,#0F1923,#1A0500,#0F1923);text-align:center;align-items:center;justify-content:center">
+  <span class="star-number">R$ 862.300</span>
+  <p style="font-size:1.4rem;color:#E2E8F0;margin-top:28px;line-height:1.8">É quanto a Ademir está deixando de faturar<br>todo mês, comparado a 2025.</p>
+  <div style="margin-top:36px;color:#94A3B8;font-size:1rem;line-height:2">
+    Por mês. &nbsp;·&nbsp; Todo mês. &nbsp;·&nbsp; Desde janeiro.
+  </div>
+  <div class="card" style="margin-top:36px;max-width:600px;text-align:left;padding:20px 28px">
+    <p style="font-size:1rem;line-height:1.8;color:#E2E8F0">Não porque a Ademir piorou.<br>
+    <strong class="accent">Porque não existe um sistema gerando demanda enquanto você trabalha.</strong></p>
+  </div>
+</div>
+
+<!-- SLIDE 10: OBJETIVO 1 - PREVISIBILIDADE -->
+<div class="slide" id="s10">
+  <div class="obj-tag">Objetivo 1 de 6</div>
+  <h2>💧 Como acabamos com os R$862k perdidos todo mês</h2>
+  <p class="muted" style="margin-bottom:24px">De irregular para consistente: como estabilizar a torneira</p>
+  <div style="margin-bottom:20px">
+    <p class="muted" style="font-size:.8rem;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em">Hoje (irregular)</p>
+    <div class="bar-wrap"><div class="bar-meta"><span>Janeiro</span><span>R$ 1,22M</span></div><div class="bar-track"><div class="bar-fill" style="width:58%;background:#3B82F6aa">R$ 1,22M</div></div></div>
+    <div class="bar-wrap"><div class="bar-meta"><span>Fevereiro</span><span style="color:#10B981">R$ 2,26M ← o que ela quer todo mês</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#10B981,#10B98166)">R$ 2,26M</div></div></div>
+    <div class="bar-wrap"><div class="bar-meta"><span>Março</span><span style="color:#EF4444">R$ 680k</span></div><div class="bar-track"><div class="bar-fill" style="width:32%;background:#EF4444aa">R$ 680k</div></div></div>
+    <div class="bar-wrap"><div class="bar-meta"><span>Abril</span><span>R$ 840k</span></div><div class="bar-track"><div class="bar-fill" style="width:40%;background:#3B82F6aa">R$ 840k</div></div></div>
+    <div class="bar-wrap"><div class="bar-meta"><span>Maio</span><span>R$ 1,18M</span></div><div class="bar-track"><div class="bar-fill" style="width:56%;background:#3B82F6aa">R$ 1,18M</div></div></div>
+  </div>
+  <div class="bar-wrap">
+    <p class="muted" style="font-size:.8rem;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">Objetivo (previsível)</p>
+    <div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#F59E0B,#F59E0B66)">Todo mês: R$ 2,2M ✅</div></div>
+  </div>
+</div>
+
+<!-- SLIDE 11: A CONTA DO FUNIL -->
+<div class="slide" id="s11">
+  <h2>🫙 Quantos leads precisa gerar?</h2>
+  <p class="muted" style="margin-bottom:18px">Pensa assim: você manda convite pra 100 pessoas. Sabe que nem todas vêm. Sabe que nem todas que vêm trazem presente. Então quantas você precisa convidar pra ter 3 presentes?</p>
+  <div style="margin-bottom:16px">
+    <div class="funnel-item">
+      <div>
+        <strong style="font-size:1.2rem">📱 100 leads</strong>
+        <p class="muted" style="font-size:.82rem;margin-top:2px">Pessoas que viram o anúncio e deixaram o contato</p>
+      </div>
+      <div style="text-align:right">
+        <span class="badge bo">topo</span>
+        <p class="muted" style="font-size:.75rem;margin-top:4px">R$ 45–70 por lead</p>
+      </div>
+    </div>
+    <div style="text-align:center;color:#94A3B8;font-size:.82rem;padding:6px 0">
+      ↓ &nbsp; de cada 100 que deixam contato, <strong style="color:#fff">só 15 aparecem pra visitar</strong>
+    </div>
+    <div class="funnel-item" style="border-color:#3B82F6">
+      <div>
+        <strong style="font-size:1.2rem">🚗 15 visitas</strong>
+        <p class="muted" style="font-size:.82rem;margin-top:2px">Pessoas que foram ver o imóvel pessoalmente</p>
+      </div>
+      <span class="badge bb">meio</span>
+    </div>
+    <div style="text-align:center;color:#94A3B8;font-size:.82rem;padding:6px 0">
+      ↓ &nbsp; de cada 100 que visitam, <strong style="color:#fff">só 20 compram</strong>
+    </div>
+    <div class="funnel-item" style="border-color:#10B981">
+      <div>
+        <strong style="font-size:1.2rem">🤝 3 vendas</strong>
+        <p class="muted" style="font-size:.82rem;margin-top:2px">+R$ 1.160.000/mês, acima da meta de R$963k</p>
+      </div>
+      <span class="badge bg">fundo</span>
+    </div>
+  </div>
+  <div class="g2" style="gap:12px">
+    <div class="card card-gold" style="text-align:center;padding:14px">
+      <strong class="accent" style="font-size:1.1rem">100 leads por mês</strong>
+      <p class="muted" style="font-size:.82rem;margin-top:4px">Número redondo, fácil de acompanhar.</p>
+    </div>
+    <div class="card card-green" style="text-align:center;padding:14px">
+      <strong class="green" style="font-size:1.1rem">→ 3 vendas extras</strong>
+      <p class="muted" style="font-size:.82rem;margin-top:4px">+R$1,16M, já passa a meta de R$963k.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 12: FASE 1 VS FASE 2 -->
+<div class="slide" id="s12">
+  <h2>🏃 A maratona que começa com 10km</h2>
+  <p class="muted" style="margin-bottom:22px">Fevereiro prova que R$2,26M é possível. O objetivo é fazer isso <strong>todo mês</strong>, não só quando dá sorte.</p>
+  <table style="margin-bottom:22px">
+    <thead><tr><th></th><th>⚡ Fase 1: Previsibilidade</th><th>🚀 Fase 2: Crescimento</th></tr></thead>
+    <tbody>
+      <tr><td class="muted">Meta</td><td><strong class="accent">R$ 2,2M/mês consistente</strong></td><td>R$ 2,5M/mês</td></tr>
+      <tr><td class="muted">Quando</td><td><strong class="green">Foco agora</strong></td><td class="muted">Após 2–3 meses de R$2,2M</td></tr>
+      <tr><td class="muted">Por quê</td><td>Recuperar 2025 + provar o sistema</td><td>Escalar com dados reais</td></tr>
+      <tr><td class="muted">Depende de</td><td>MCMV + Lançamento</td><td>Alto padrão + Google pleno</td></tr>
+    </tbody>
+  </table>
+  <div class="g2">
+    <div class="card" style="display:flex;align-items:center;gap:14px">
+      <div style="text-align:center">
+        <div class="big" style="font-size:1.8rem;color:#EF4444">Hoje</div>
+        <div class="bar-track" style="width:100px;margin-top:8px"><div class="bar-fill" style="width:57%;background:#EF444488"></div></div>
+        <p class="muted" style="font-size:.75rem;margin-top:4px">R$1,2M</p>
+      </div>
+      <div style="font-size:1.5rem;color:#94A3B8">→</div>
+      <div style="text-align:center">
+        <div class="big" style="font-size:1.8rem;color:#F59E0B">Fase 1</div>
+        <div class="bar-track" style="width:100px;margin-top:8px"><div class="bar-fill" style="width:88%;background:#F59E0B88"></div></div>
+        <p class="muted" style="font-size:.75rem;margin-top:4px">R$2,2M</p>
+      </div>
+      <div style="font-size:1.5rem;color:#94A3B8">→</div>
+      <div style="text-align:center">
+        <div class="big" style="font-size:1.8rem;color:#10B981">Fase 2</div>
+        <div class="bar-track" style="width:100px;margin-top:8px"><div class="bar-fill" style="width:100%;background:#10B98188"></div></div>
+        <p class="muted" style="font-size:.75rem;margin-top:4px">R$2,5M</p>
+      </div>
+    </div>
+    <div class="card card-gold" style="display:flex;align-items:center">
+      <p style="font-size:.95rem;line-height:1.7">R$2,2M = recuperar 2025 + crescer um pouco.<br>É o patamar que <strong class="accent">prova que o sistema funciona</strong>.<br>Depois disso, escalamos pra R$2,5M.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 13: OPÇÃO A -->
+<div class="slide" id="s13">
+  <h2>⚡ Opção A: Rota acelerada (com o lançamento)</h2>
+  <p class="muted" style="margin-bottom:22px">Como uma inauguração de loja: todo mundo quer conhecer. Oportunidade de vender muito em pouco tempo.</p>
+  <table style="margin-bottom:20px">
+    <thead><tr><th>Campanha</th><th>Objetivo</th><th>Leads/mês</th><th>Investimento</th></tr></thead>
+    <tbody>
+      <tr><td><strong class="accent">Lançamento (lista VIP)</strong></td><td>Investidor/família, Centro Jacareí</td><td>30</td><td>R$ 2.100</td></tr>
+      <tr><td><strong>MCMV</strong></td><td>Famílias querendo sair do aluguel</td><td>50</td><td>R$ 2.750</td></tr>
+      <tr><td>Captação proprietários</td><td>Donos de imóvel para locação</td><td>20</td><td>R$ 1.200</td></tr>
+      <tr><td><strong class="accent">TOTAL</strong></td><td></td><td><strong class="accent">100 leads</strong></td><td><strong class="accent">R$ 6.050/mês</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="g2">
+    <div class="card card-green">
+      <p style="font-size:.85rem;color:#94A3B8;margin-bottom:6px">Ritmo até a meta:</p>
+      <p style="font-size:1rem;line-height:1.8"><span class="green">Mês 1:</span> R$2,2M+ <strong class="green">possível ⚡</strong><br><span class="muted">Mês 2:</span> consolidação<br><span class="muted">Mês 3:</span> R$2,2M consistente ✅</p>
+    </div>
+    <div class="card">
+      <ul class="cl">
+        <li><span class="green">✅</span> Meta possível já no Mês 1</li>
+        <li><span class="green">✅</span> Velocidade máxima</li>
+        <li>⚠️ Depende do material do lançamento</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 14: OPÇÃO B -->
+<div class="slide" id="s14">
+  <h2>🌱 Opção B: Rota sustentável (sem o lançamento)</h2>
+  <p class="muted" style="margin-bottom:22px">Como plantar uma horta: você não colhe amanhã, mas em 3 meses tem comida fresca todo dia, de forma constante.</p>
+  <table style="margin-bottom:20px">
+    <thead><tr><th>Campanha</th><th>Objetivo</th><th>Leads/mês</th><th>Investimento</th></tr></thead>
+    <tbody>
+      <tr><td><strong>MCMV</strong></td><td>Famílias querendo sair do aluguel</td><td>60</td><td>R$ 3.300</td></tr>
+      <tr><td>Captação proprietários</td><td>Donos de imóvel para locação</td><td>20</td><td>R$ 1.200</td></tr>
+      <tr><td><strong class="accent">TOTAL</strong></td><td></td><td><strong class="accent">80 leads</strong></td><td><strong class="accent">R$ 4.500/mês</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="g2">
+    <div class="card card-blue">
+      <p style="font-size:.85rem;color:#94A3B8;margin-bottom:6px">Ritmo até a meta:</p>
+      <p style="font-size:1rem;line-height:1.8"><span class="blue">Mês 1:</span> R$1,5–1,7M (crescimento)<br><span class="blue">Mês 2:</span> R$1,7–1,9M (Google entra)<br><span class="blue">Mês 3:</span> R$1,9–2,2M ✅</p>
+    </div>
+    <div class="card">
+      <ul class="cl">
+        <li><span class="green">✅</span> Menor investimento inicial</li>
+        <li><span class="green">✅</span> Crescimento sólido e sustentável</li>
+        <li>⚠️ Meta de previsibilidade no Mês 3</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 15: OS 3 PERFIS -->
+<div class="slide" id="s15">
+  <div class="obj-tag">Objetivo 2 de 6</div>
+  <h2>🍕 Três produtos. Três públicos. Três campanhas diferentes.</h2>
+  <table>
+    <thead><tr><th></th><th>👫 MCMV (~R$350k)</th><th>🏢 Lançamento (Classe A/B)</th><th>🎯 Alto Padrão (R$1,5M+)</th></tr></thead>
+    <tbody>
+      <tr><td class="muted">Quem</td><td>Casal jovem, 25–38 anos, FGTS</td><td>Investidor ou família com upgrade</td><td>Executivo de SJC</td></tr>
+      <tr><td class="muted">Pensa</td><td>"Consigo financiar?"</td><td>"Quero lançamento exclusivo"</td><td>"Em Jacareí fica barato pra mim"</td></tr>
+      <tr><td class="muted">Mensagem</td><td>"Saia do aluguel com seu FGTS"</td><td>"Lista VIP, antes de abrir ao público"</td><td>"Qualidade de vida a 25 min de SJC"</td></tr>
+      <tr><td class="muted">Onde</td><td>Facebook + Instagram</td><td>Instagram + Facebook</td><td>Instagram SJC + Google</td></tr>
+      <tr><td class="muted">Quando</td><td><span class="badge bg">Mês 1</span></td><td><span class="badge bo">Mês 1 urgente</span></td><td><span class="badge bb">Mês 2</span></td></tr>
+      <tr><td class="muted">Converte via</td><td>Formulário</td><td>Lista VIP</td><td>WhatsApp</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SLIDE 16: CAPTAÇÃO DE PROPRIETÁRIOS -->
+<div class="slide" id="s16">
+  <div class="obj-tag">Objetivo 3 de 6</div>
+  <h2>🏠 Como a carteira de locação cresce enquanto você foca em vendas</h2>
+  <p class="muted" style="margin-bottom:24px">Sequência de 3 anúncios: uma conversa em etapas com o proprietário</p>
+  <div style="margin-bottom:22px">
+    <div class="funnel-item" style="border-color:#EF4444">
+      <div><strong>📢 Dia 1: Anúncio da Dor</strong><p class="muted" style="font-size:.85rem;margin-top:4px">"Você sabia que imóvel parado perde R$X em renda todo mês?"</p><p style="font-size:.78rem;color:#94A3B8;margin-top:2px">Objetivo: fazer ele se identificar com o problema</p></div>
+    </div>
+    <div class="funnel-item" style="border-color:#F59E0B">
+      <div><strong>💡 Dia 3: Anúncio da Solução</strong><p class="muted" style="font-size:.85rem;margin-top:4px">"A Ademir seleciona o inquilino, cobra o aluguel e você não precisa aparecer."</p><p style="font-size:.78rem;color:#94A3B8;margin-top:2px">Objetivo: mostrar que existe uma saída fácil</p></div>
+    </div>
+    <div class="funnel-item" style="border-color:#10B981">
+      <div><strong>⭐ Dia 7: Anúncio da Prova</strong><p class="muted" style="font-size:.85rem;margin-top:4px">[Vídeo de proprietário real] "Tenho 3 imóveis com a Ademir. Não me preocupo com nada."</p><p style="font-size:.78rem;color:#94A3B8;margin-top:2px">Objetivo: eliminar o medo com prova real</p></div>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="card card-green" style="text-align:center">
+      <div class="big" style="font-size:1.6rem">R$ 1.200/mês</div>
+      <p class="muted" style="margin-top:6px;font-size:.85rem">→ 20–30 proprietários interessados</p>
+    </div>
+    <div class="card" style="border-color:#F59E0B55">
+      <p style="font-size:.85rem;color:#F59E0B;margin-bottom:6px">⚠️ Ponto crítico</p>
+      <p class="muted" style="font-size:.85rem;line-height:1.6">O anúncio traz o proprietário até a porta. Quem abre a porta e converte é a equipe.<br>Antes de ligar esta campanha: alinhar o roteiro de atendimento.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 17: GOOGLE ADS -->
+<div class="slide" id="s17">
+  <div class="obj-tag">Objetivo 4 de 6</div>
+  <h2>🔍 Como aparecer pra quem já quer comprar, não só pra quem pode</h2>
+  <p class="muted" style="margin-bottom:26px">Dois tipos de cliente exigem duas abordagens completamente diferentes</p>
+  <div class="g2" style="height:52%">
+    <div class="card card-red">
+      <h3 style="margin-bottom:10px;font-size:1.1rem">📱 Meta Ads: você interrompe</h3>
+      <p class="muted" style="font-size:.85rem;margin-bottom:16px">Ela não estava procurando imóvel agora</p>
+      <ul class="cl">
+        <li>→ Anúncio precisa despertar interesse</li>
+        <li>→ Lead mais frio, mais trabalho no atendimento</li>
+        <li>→ Entra no <strong>Mês 1</strong></li>
+      </ul>
+    </div>
+    <div class="card card-green">
+      <h3 style="margin-bottom:10px;font-size:1.1rem">🔍 Google Ads: ela está procurando você</h3>
+      <p class="muted" style="font-size:.85rem;margin-bottom:16px">Ela digitou "apartamento à venda Jacareí"</p>
+      <ul class="cl">
+        <li><span class="green">→</span> Lead já quente, muito mais fácil de converter</li>
+        <li><span class="green">→</span> Ela JÁ quer comprar, você só precisa aparecer</li>
+        <li><span class="green">→</span> Entra no <strong class="green">Mês 2</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="card card-gold" style="margin-top:18px">
+    <strong class="accent">Regra de ouro:</strong> <span class="muted">Cada busca leva pra uma página específica, não pra home. Quem pesquisou "MCMV" cai só em MCMV. Quem pesquisou "alugar" cai só em locação.</span>
+  </div>
+</div>
+
+<!-- SLIDE 18: MARCA EM JACAREÍ -->
+<div class="slide" id="s18">
+  <div class="obj-tag">Objetivo 5 de 6</div>
+  <h2>📣 Como a Ademir se torna a primeira imobiliária que vem à cabeça em Jacareí</h2>
+  <div class="g2">
+    <div>
+      <p class="muted" style="font-size:.82rem;margin-bottom:10px">A mesma pessoa vê a Ademir em formatos diferentes toda semana:</p>
+      <div class="funnel-item" style="border-color:#3B82F6"><strong>Segunda</strong><span class="muted" style="font-size:.85rem">Anúncio de MCMV da Ademir <span class="badge bb">1ª vez</span></span></div>
+      <div class="funnel-item" style="border-color:#8B5CF6"><strong>Quarta</strong><span class="muted" style="font-size:.85rem">Depoimento de cliente da Ademir <span class="badge" style="background:rgba(139,92,246,.15);color:#8B5CF6;border:1px solid #8B5CF633">2ª vez</span></span></div>
+      <div class="funnel-item" style="border-color:#F59E0B"><strong>Quinta</strong><span class="muted" style="font-size:.85rem">Vídeo "como a Ademir trabalha" <span class="badge bo">3ª vez</span></span></div>
+      <div class="funnel-item" style="border-color:#10B981"><strong>Sábado</strong><span class="muted" style="font-size:.85rem">Outro cliente feliz da Ademir <span class="badge bg">4ª vez</span></span></div>
+      <div class="card card-gold" style="margin-top:12px;padding:12px 16px">
+        <strong class="accent">Resultado:</strong> <span style="font-size:.9rem">quando ela estiver pronta pra ligar → pensa na Ademir, não na concorrência.</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <p class="muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px">Por que 4–6 vezes?</p>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <div style="flex:1;background:rgba(239,68,68,.15);border-radius:6px;padding:8px;text-align:center;font-size:.8rem"><span class="red">Menos de 4x</span><br><span class="muted" style="font-size:.72rem">ela esquece</span></div>
+          <div style="flex:1;background:rgba(16,185,129,.15);border-radius:6px;padding:8px;text-align:center;font-size:.8rem;border:1px solid #10B98133"><span class="green"><strong>4–6x ✅</strong></span><br><span class="muted" style="font-size:.72rem">ela lembra</span></div>
+          <div style="flex:1;background:rgba(239,68,68,.15);border-radius:6px;padding:8px;text-align:center;font-size:.8rem"><span class="red">Mais de 8x</span><br><span class="muted" style="font-size:.72rem">ela se irrita</span></div>
+        </div>
+        <p class="muted" style="font-size:.8rem;line-height:1.6">Não é o mesmo anúncio repetido.<br>São formatos diferentes. O Pixel reconhece quem já viu e mostra algo novo.</p>
+      </div>
+      <div class="card">
+        <p class="muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Formatos:</p>
+        <ul class="cl" style="font-size:.85rem">
+          <li>📹 "Essa família saiu do aluguel com a Ademir"</li>
+          <li>📹 Bastidores: como a Ademir prepara uma venda</li>
+          <li>📹 Depoimento real, câmera na mão, sem roteiro</li>
+        </ul>
+        <hr>
+        <p style="font-size:.85rem;margin-top:8px"><strong>R$ 800/mês</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 19: RASTREAMENTO -->
+<div class="slide" id="s19">
+  <div class="obj-tag">Objetivo 6 de 6</div>
+  <h2>📌 Como cada real investido tem nome, sobrenome e resultado</h2>
+  <p class="muted" style="margin-bottom:22px">Antes de jogar mais água num balde furado, você tapa o buraco. Rastreamento é tapar o buraco antes de investir.</p>
+  <div class="g2">
+    <div>
+      <p class="muted" style="font-size:.8rem;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em">Antes do primeiro anúncio:</p>
+      <div class="funnel-item" style="border-color:#3B82F6"><strong>📌 Pixel do Meta</strong><span class="muted" style="font-size:.85rem">sabe quem veio do anúncio</span></div>
+      <div class="funnel-item" style="border-color:#F59E0B"><strong>📌 Google Tag Manager</strong><span class="muted" style="font-size:.85rem">sabe se o Google gerou lead</span></div>
+      <div class="funnel-item" style="border-color:#10B981"><strong>📌 UTM nos links</strong><span class="muted" style="font-size:.85rem">sabe qual anúncio trouxe qual lead</span></div>
+      <div class="funnel-item" style="border-color:#8B5CF6"><strong>📌 Registro WhatsApp</strong><span class="muted" style="font-size:.85rem">conecta o lead à venda final</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card card-green">
+        <p class="muted" style="font-size:.8rem;margin-bottom:8px">Com isso, toda semana você sabe:</p>
+        <p style="font-size:.9rem;line-height:1.8"><span class="green">✅ Campanha A</span> → 30 leads R$45 → 5 visitas → <strong class="green">ESCALA</strong><br><span class="red">❌ Campanha B</span> → 10 leads R$120 → 0 visitas → <strong class="red">PAUSA</strong></p>
+      </div>
+      <div class="card card-gold">
+        <strong class="accent">Regra de ouro:</strong>
+        <p class="muted" style="font-size:.85rem;margin-top:6px">Nenhuma campanha fica viva por mais de 14 dias sem dados suficientes pra julgar.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 20: INVESTIMENTO POR MÊS -->
+<div class="slide" id="s20">
+  <h2>💰 Investimento em anúncios: crescimento gradual e controlado</h2>
+  <p class="muted" style="margin-bottom:18px">Pago diretamente nas plataformas. Não passa pela parceria.</p>
+  <table style="margin-bottom:20px">
+    <thead><tr><th>Campanha</th><th>Mês 1</th><th>Mês 2</th><th>Mês 3+</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge bo">urgente</span> Lançamento</td><td><strong class="accent">R$ 3.500</strong></td><td>R$ 2.000</td><td>R$ 1.500</td></tr>
+      <tr><td>MCMV</td><td><strong class="accent">R$ 2.750</strong></td><td>R$ 2.750</td><td>R$ 3.500</td></tr>
+      <tr><td>Captação locação</td><td><strong class="accent">R$ 1.200</strong></td><td>R$ 1.200</td><td>R$ 1.500</td></tr>
+      <tr><td>Google Ads</td><td class="muted">—</td><td>R$ 1.500</td><td>R$ 2.000</td></tr>
+      <tr><td>Alto padrão (SJC)</td><td class="muted">—</td><td>R$ 1.500</td><td>R$ 2.000</td></tr>
+      <tr><td>Brand/Retargeting</td><td class="muted">—</td><td>R$ 800</td><td>R$ 1.000</td></tr>
+      <tr><td><strong>TOTAL</strong></td><td><strong class="accent">R$ 7.450</strong></td><td><strong>R$ 9.750</strong></td><td><strong>R$ 11.500</strong></td></tr>
+    </tbody>
+  </table>
+  <div class="card card-gold" style="text-align:center">
+    <strong class="accent">ROI estimado:</strong> <span class="muted"> 2 vendas extras via marketing = R$41.800 em comissão · R$7.450 investidos = </span><strong class="accent">461% de retorno</strong>
+  </div>
+</div>
+
+<!-- SLIDE 21: CHECKLIST 12/12 -->
+<div class="slide" id="s21">
+  <h2>✅ Cada dor que você trouxe tem uma resposta</h2>
+  <div class="g2">
+    <ul class="cl">
+      <li><span class="green">✅</span> Investimento com retorno real e mensurável</li>
+      <li><span class="green">✅</span> Meta R$2,2M previsível (Fase 1)</li>
+      <li><span class="green">✅</span> Visão R$2,5M escalável (Fase 2)</li>
+      <li><span class="green">✅</span> Foco em conversão, não em curtidas</li>
+      <li><span class="green">✅</span> MCMV: leads qualificados</li>
+      <li><span class="green">✅</span> Novo lançamento: lista VIP + vendas</li>
+    </ul>
+    <ul class="cl">
+      <li><span class="green">✅</span> Alto padrão: público de SJC (Mês 2)</li>
+      <li><span class="green">✅</span> Captação de proprietários para locação</li>
+      <li><span class="green">✅</span> Processo de atendimento ao proprietário</li>
+      <li><span class="green">✅</span> Aparecer no Google quando buscarem</li>
+      <li><span class="green">✅</span> Construir marca referência em Jacareí</li>
+      <li><span class="green">✅</span> Maior receio: investir sem retorno</li>
+    </ul>
+  </div>
+  <div class="card card-gold" style="margin-top:20px;text-align:center">
+    <strong style="font-size:1.2rem" class="accent">12 de 12: nenhuma dor ficou de fora.</strong>
+    <p class="muted" style="margin-top:6px;font-size:.85rem">Faltou alguma coisa? Tem alguma dor que não viu aqui?</p>
+  </div>
+</div>
+
+<!-- SLIDE 22: COMO FUNCIONA A PARCERIA -->
+<div class="slide" id="s22">
+  <h2>🤝 Como funciona a parceria</h2>
+  <div class="card card-red" style="margin-bottom:20px;text-align:center;padding:14px">
+    <p style="font-size:1rem">Lembra dos <strong class="accent">R$ 862.300</strong> que estamos deixando por mês?</p>
+    <p style="font-size:1.1rem;font-weight:700;margin-top:4px">O custo de resolver isso é <span class="green">R$ 3.000</span>.</p>
+  </div>
+  <div class="g2">
+    <div class="card card-blue">
+      <p class="muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px">Bloco 1: Fixo</p>
+      <div class="big" style="font-size:2.2rem;color:#3B82F6;margin-bottom:10px">R$ 3.000/mês</div>
+      <p class="muted" style="font-size:.85rem;margin-bottom:10px">Pago sempre. Inclui:</p>
+      <ul class="cl" style="font-size:.85rem">
+        <li>→ Estratégia mensal das campanhas</li>
+        <li>→ Criação e gestão Meta Ads + Google Ads</li>
+        <li>→ Otimização contínua + monitoramento</li>
+        <li>→ Relatório mensal + reunião 60 min</li>
+        <li>→ Estrutura técnica: Pixel, GTM, UTMs</li>
+      </ul>
+    </div>
+    <div class="card card-gold">
+      <p class="muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px">Bloco 2: Variável</p>
+      <div class="big" style="font-size:2.2rem;margin-bottom:10px">até R$ 1.500/mês</div>
+      <p class="muted" style="font-size:.85rem;margin-bottom:10px">Só ativado quando a meta é batida.</p>
+      <p style="font-size:1rem;color:#E2E8F0;line-height:1.8">Se não bater a meta<br><strong class="accent">→ não paga o variável.</strong><br>Simples assim.</p>
+      <hr>
+      <p class="muted" style="font-size:.8rem;margin-top:8px">Como um personal trainer: você paga o treino sempre. O bônus só existe se você chegar no resultado.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 23: ESCADA DO VARIÁVEL -->
+<div class="slide" id="s23">
+  <h2>📈 As metas do variável: funciona como escada</h2>
+  <p class="muted" style="margin-bottom:28px">Você só paga o degrau que pisou.</p>
+  <div style="max-width:600px">
+    <div class="stair">
+      <div class="stair-bar" style="width:80px;background:rgba(148,163,184,.2);color:#94A3B8">R$ 0</div>
+      <p class="muted" style="font-size:.9rem">Abaixo de R$ 1.400.000 → nenhum bônus</p>
+    </div>
+    <div class="stair">
+      <div class="stair-bar" style="width:140px">R$ 500</div>
+      <p class="muted" style="font-size:.9rem">Acima de R$ 1.400.000</p>
+    </div>
+    <div class="stair">
+      <div class="stair-bar" style="width:210px">R$ 800</div>
+      <p class="muted" style="font-size:.9rem">Acima de R$ 1.800.000</p>
+    </div>
+    <div class="stair">
+      <div class="stair-bar" style="width:290px;background:linear-gradient(90deg,#F59E0B,#F59E0B)">R$ 1.500</div>
+      <p style="font-size:.9rem">Acima de R$ 2.200.000 <span class="badge bo">meta cheia</span></p>
+    </div>
+  </div>
+  <div class="g2" style="margin-top:28px">
+    <div class="card">
+      <p class="muted" style="font-size:.8rem;margin-bottom:6px">Teto máximo mensal:</p>
+      <p style="font-size:1rem">Fixo <strong>R$3.000</strong> + Variável <strong>R$1.500</strong> = <strong class="accent" style="font-size:1.3rem">R$ 4.500/mês</strong></p>
+    </div>
+    <div class="card card-gold">
+      <p class="muted" style="font-size:.8rem;margin-bottom:8px">Proteção nos primeiros meses (ramp-up):</p>
+      <p style="font-size:.88rem;line-height:1.8"><strong>Mês 1:</strong> metas -50% · <strong>Mês 2:</strong> metas -25% · <strong>Mês 3+:</strong> cheias</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 24: POR QUE É IRRESISTÍVEL -->
+<div class="slide" id="s24">
+  <h2>🔥 Por que essa proposta é irresistível</h2>
+  <div class="g2" style="height:75%">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card card-green">
+        <p class="muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">O fixo custa menos que meia venda</p>
+        <p style="font-size:.9rem;line-height:1.8">Comissão média 1 venda: <strong>R$20.900</strong><br>Fixo mensal: <strong>R$3.000</strong><br><strong class="green">= 14% de uma venda.</strong><br><span class="muted" style="font-size:.85rem">Uma venda extra por mês paga tudo e sobra 86%.</span></p>
+      </div>
+      <div class="card card-gold">
+        <p class="muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">O variável só existe quando ela ganha</p>
+        <p style="font-size:.9rem;line-height:1.8">Bate R$2,2M → comissão ~R$118.800<br>Paga parceria → R$4.500<br><strong class="accent">Lucro líquido: R$114.300</strong></p>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card card-red">
+        <p class="muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">Alternativa: contratar CLT</p>
+        <p style="font-size:.9rem;line-height:1.8">Salário + encargos: <span style="color:#EF4444"><strong>R$6.533+/mês</strong></span><br>+ equipamento + gestão<br>Sem garantia de resultado.<br>Sem cancelamento em 15 dias.</p>
+      </div>
+      <div class="card">
+        <p class="muted" style="font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">A perda já está acontecendo</p>
+        <p style="font-size:.9rem;line-height:1.8">Perda mensal vs 2025: <strong class="accent">R$862.300</strong><br>Custo da parceria: <strong class="green">R$3.000</strong><br><strong>= 0,3% da perda atual.</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 25: NEW BLISS — FECHAMENTO -->
+<div class="slide" id="s25" style="background:linear-gradient(135deg,#0F1923,#0A1500,#0F1923);text-align:center;align-items:center;justify-content:center">
+  <p style="font-size:1.3rem;color:#94A3B8;margin-bottom:24px">Fevereiro foi R$ 2.260.000.</p>
+  <div style="font-size:2.8rem;font-weight:800;line-height:1.4;margin-bottom:36px">
+    Agora imagina isso<br><span class="accent">todo mês.</span>
+  </div>
+  <div class="card" style="max-width:580px;text-align:left;padding:22px 28px;margin-bottom:40px">
+    <p style="font-size:1rem;line-height:1.9;color:#E2E8F0">
+      Não porque deu sorte.<br>
+      Porque existe um sistema funcionando<br>
+      <strong class="green">enquanto você atende, negocia e fecha.</strong>
+    </p>
+  </div>
+  <div style="font-size:2rem;font-weight:800;color:#F59E0B">Quando a gente começa?</div>
+  <p class="muted" style="margin-top:16px;font-size:.8rem">Ademir Imóveis · Jacareí/SP · CRECI 41525-J</p>
+</div>
+
+<div class="nav">
+  <button onclick="go(-1)">← Anterior</button>
+  <span class="counter" id="counter">1 / 25</span>
+  <button onclick="go(1)">Próximo →</button>
+</div>
+<div class="hint">← → para navegar</div>
+
+<script>
+let cur=1,total=25;
+function go(d){
+  document.getElementById('s'+cur).classList.remove('active');
+  cur=Math.max(1,Math.min(total,cur+d));
+  document.getElementById('s'+cur).classList.add('active');
+  document.getElementById('counter').textContent=cur+' / '+total;
+  document.getElementById('progress').style.width=((cur/total)*100)+'%';
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown')go(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(-1);
+});
+document.getElementById('progress').style.width=(1/total*100)+'%';
+</script>
+</body>
+</html>
